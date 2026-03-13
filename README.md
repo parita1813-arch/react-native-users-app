@@ -1,97 +1,65 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+User Management App (React Native)
 
-# Getting Started
+A React Native app for managing users using a remote API (DummyJSON). It supports logging in, viewing a paginated list of users, and adding or editing users locally. All data changes are persisted on the device using Redux.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- Login
+  - Only works with pre-existing users from DummyJSON
+- User List
+  - Displays users with infinite scroll
+  - Tap a user to see details
+- User Details
+  - Shows profile information
+  - Can navigate to edit user form
+- Add / Edit User
+  - Create new users or edit existing ones
+  - Can pick a local avatar image
+  - Changes are saved locally (API may not fully update)
+- State Management
+  - Redux Toolkit + redux-persist for local storage
+- Networking
+  - Axios is used for API requests
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+Login Info
 
-# OR using Yarn
-yarn start
-```
+Since DummyJSON only allows login for users that already exist:
 
-## Step 2: Build and run your app
+- Username: emilys
+- Password: emilyspass
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+⚠️ Important: New users you create in the app cannot log in via DummyJSON. They are stored locally only.
 
-### Android
+---
 
-```sh
-# Using npm
-npm run android
+How the App Works
 
-# OR using Yarn
-yarn android
-```
+1. Login Screen
+   - Authenticates using DummyJSON’s /auth/login
+   - Only existing users can log in
+2. Users List
+   - Shows paginated users from /users
+   - Scroll down to load more
+   - Tap a user to see details
+   - Tap + Add to create a new user locally
+3. User Details
+   - Displays user info
+   - Option to edit user
+4. Add / Edit User
+   - Form with basic validation
+   - Pick an avatar from the device
+   - Changes are saved in Redux + AsyncStorage
+   - API may not reflect all changes, but local data persists
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Technical Details
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- API Base: https://dummyjson.com
+- Local storage: redux-persist (AsyncStorage)
+- User model maps API fields to local fields (firstName → first_name, image → avatar)
+- Handles API limitations by keeping all updates local
