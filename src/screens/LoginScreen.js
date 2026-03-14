@@ -65,7 +65,6 @@ const LoginScreen = () => {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.container}>
         <Text style={styles.title}>User Management</Text>
-        <Text style={styles.subtitle}>Sign in to continue</Text>
 
         <FormInput
           label="Username"
@@ -114,11 +113,6 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#f9fafb',
     marginBottom: 4,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: '#9ca3af',
-    marginBottom: 32,
   },
   button: {
     marginTop: 8,

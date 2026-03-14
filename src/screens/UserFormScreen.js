@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  ScrollView,
 } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { useDispatch, useSelector } from 'react-redux';
@@ -129,7 +130,7 @@ const UserFormScreen = ({ route, navigation }) => {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <Text style={styles.title}>
         {route.params?.userId ? 'Edit User' : 'Add User'}
       </Text>
@@ -179,7 +180,7 @@ const UserFormScreen = ({ route, navigation }) => {
           </Text>
         )}
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 };
 
